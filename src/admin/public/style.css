@@ -41892,6 +41892,11 @@ h3,
     align-items: flex-start;
   }
 
+  [class*='command-center'] h3,
+  [class*='command-center'] h2 {
+    flex: 0 1 auto !important;
+  }
+
   [class*='command-stats'] {
     margin-left: 0;
     width: 100%;
