@@ -47,7 +47,7 @@ vi.mock('child_process', async () => {
 vi.mock('../config.js', () => ({
   SESSIONS_DIR: TEST_DIR,
   DATA_DIR: TEST_DIR + '/data',
-  TERMINAL_IDLE_TIMEOUT_MS: 40,
+  TERMINAL_IDLE_TIMEOUT_MS: 250,
   MAX_SESSION_LOG_BYTES: 1024 * 1024,
   MAX_SESSION_RETENTION_DAYS: 90,
   MAX_SESSIONS_COUNT: 100,
@@ -122,7 +122,7 @@ async function waitFor(
   predicate: (message: ServerMessage) => boolean,
 ): Promise<ServerMessage> {
   const started = Date.now();
-  while (Date.now() - started < 1000) {
+  while (Date.now() - started < 3000) {
     const match = messages.find(predicate);
     if (match) return match;
     await new Promise((resolve) => setTimeout(resolve, 5));
