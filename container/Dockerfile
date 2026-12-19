@@ -1,7 +1,7 @@
 # NanoCrab Agent Container
 # Runs the NanoCrab agent runner in an isolated Linux VM with browser automation
 
-FROM node:22-slim
+FROM node:22.24.0-bookworm-slim
 
 # Install system dependencies for Chromium and Vibe (Python)
 RUN apt-get update && apt-get install -y \
