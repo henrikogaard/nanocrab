@@ -22,6 +22,35 @@ vi.mock('child_process', async (importOriginal) => {
   };
 });
 
+// Force bare-metal Linux platform in tests so network isolation unit tests run
+// deterministically on macOS, WSL, and Linux runners alike.
+vi.mock('os', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('os')>();
+  const mocked = {
+    ...actual,
+    platform: () => 'linux' as NodeJS.Platform,
+  };
+  return {
+    ...mocked,
+    default: mocked,
+  };
+});
+
+vi.mock('fs', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('fs')>();
+  const mocked = {
+    ...actual,
+    existsSync: (p: import('fs').PathLike) =>
+      String(p) === '/proc/sys/fs/binfmt_misc/WSLInterop'
+        ? false
+        : actual.existsSync(p),
+  };
+  return {
+    ...mocked,
+    default: mocked,
+  };
+});
+
 import {
   CONTAINER_RUNTIME_BIN,
   resolveContainerRuntimeBin,

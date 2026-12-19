@@ -98,6 +98,9 @@ describe('terminal websocket authorization', () => {
   const clients: WebSocket[] = [];
 
   beforeAll(async () => {
+    const now = Date.now();
+    const createdAt = new Date(now - 2 * 60 * 60 * 1000).toISOString();
+    const endedAt = new Date(now - 60 * 60 * 1000).toISOString();
     fs.mkdirSync(TEST_DIR, { recursive: true });
     fs.writeFileSync(
       path.join(TEST_DIR, 'index.json'),
@@ -106,8 +109,8 @@ describe('terminal websocket authorization', () => {
           id: 'alice-history',
           name: 'alice-history',
           owner: 'alice',
-          createdAt: '2026-07-01T10:00:00.000Z',
-          endedAt: '2026-07-01T11:00:00.000Z',
+          createdAt,
+          endedAt,
           bytes: 18,
         },
       ]),
